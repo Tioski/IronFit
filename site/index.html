@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronFit Academia | Treine forte. Viva melhor.</title>
+
+    <!-- Ícone vazio: evita o erro 404 de favicon no console -->
+    <link rel="icon" href="data:,">
+
+    <!-- Fontes: Bebas Neue (títulos) e Inter (textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons (biblioteca de ícones) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         CABEÇALHO
+         ========================= -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#inicio" class="logo">IRON<span>FIT</span></a>
+
+            <nav class="nav" id="nav">
+                <a href="#modalidades" class="nav-link">Modalidades</a>
+                <a href="#grade" class="nav-link">Grade</a>
+                <a href="#equipe" class="nav-link">Equipe</a>
+                <a href="#planos" class="nav-link">Planos</a>
+                <a href="#contato" class="nav-link">Contato</a>
+                <a href="admin/index.html" class="btn btn-ghost btn-sm">
+                    <i class="ph ph-lock-simple"></i> Área restrita
+                </a>
+            </nav>
+
+            <button class="menu-btn" id="menu-btn" aria-label="Abrir menu">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =========================
+             HERO (estático)
+             ========================= -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="tag"><i class="ph-fill ph-map-pin"></i> Canoinhas · SC</span>
+                    <h1>Treine forte.<br>Viva <span>melhor.</span></h1>
+                    <p>Musculação, aulas coletivas e professores que acompanham sua evolução de verdade. Sem enrolação, só resultado.</p>
+                    <div class="hero-actions">
+                        <a href="#planos" class="btn btn-primary">Ver planos <i class="ph ph-arrow-right"></i></a>
+                        <a href="#grade" class="btn btn-ghost">Grade de aulas</a>
+                    </div>
+                </div>
+
+                <aside class="hero-card">
+                    <div class="hero-card-row">
+                        <i class="ph-fill ph-clock"></i>
+                        <div><strong>Seg a Sex</strong><span>05h às 23h</span></div>
+                    </div>
+                    <div class="hero-card-row">
+                        <i class="ph-fill ph-sun"></i>
+                        <div><strong>Sábado</strong><span>08h às 14h</span></div>
+                    </div>
+                    <div class="hero-card-row">
+                        <i class="ph-fill ph-check-circle"></i>
+                        <div><strong>1ª aula grátis</strong><span>É só aparecer</span></div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="stats container">
+                <div><strong>800m²</strong><span>de área de treino</span></div>
+                <div><strong>+1.200</strong><span>alunos ativos</span></div>
+                <div><strong>18h</strong><span>abertos por dia</span></div>
+                <div><strong>4.9★</strong><span>avaliação dos alunos</span></div>
+            </div>
+        </section>
+
+        <!-- =========================
+             SEÇÃO DINÂMICA 1: MODALIDADES (GET /modalidades)
+             ========================= -->
+        <section class="section" id="modalidades">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">O que você vai treinar</span>
+                    <h2>Modalidades</h2>
+                </div>
+                <div class="grid-modalidades" id="modalidades-container">
+                    <p class="loading">Carregando modalidades...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             SEÇÃO DINÂMICA 2: GRADE DE AULAS (GET /aulas + filtro)
+             ========================= -->
+        <section class="section section-alt" id="grade">
+            <div class="container">
+                <div class="section-head section-head-row">
+                    <div>
+                        <span class="eyebrow">Programe sua semana</span>
+                        <h2>Grade de aulas</h2>
+                    </div>
+                    <!-- Select preenchido dinamicamente com as modalidades da API -->
+                    <label class="filtro">
+                        <i class="ph ph-funnel"></i>
+                        <select id="filtro-modalidade" aria-label="Filtrar por modalidade">
+                            <option value="">Todas as modalidades</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="grade" id="grade-container">
+                    <p class="loading">Carregando grade...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             SEÇÃO DINÂMICA 3: EQUIPE (GET /instrutores)
+             ========================= -->
+        <section class="section" id="equipe">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Quem vai te acompanhar</span>
+                    <h2>Nossa equipe</h2>
+                </div>
+                <div class="grid-equipe" id="equipe-container">
+                    <p class="loading">Carregando equipe...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             SEÇÃO DINÂMICA 4: PLANOS (GET /planos)
+             ========================= -->
+        <section class="section section-alt" id="planos">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="eyebrow">Escolha o seu</span>
+                    <h2>Planos</h2>
+                </div>
+                <div class="grid-planos" id="planos-container">
+                    <p class="loading">Carregando planos...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             CONTATO (estático)
+             ========================= -->
+        <section class="section" id="contato">
+            <div class="container contato">
+                <div>
+                    <span class="eyebrow">Vem treinar com a gente</span>
+                    <h2>Contato</h2>
+                    <ul class="contato-lista">
+                        <li><i class="ph ph-map-pin"></i> Rua Vidal Ramos, 1500 — Centro, Canoinhas/SC</li>
+                        <li><i class="ph ph-whatsapp-logo"></i> (47) 99999-0000</li>
+                        <li><i class="ph ph-envelope-simple"></i> contato@ironfit.com</li>
+                        <li><i class="ph ph-instagram-logo"></i> @ironfit.academia</li>
+                    </ul>
+                </div>
+                <div class="contato-cta">
+                    <h3>Primeira aula por nossa conta.</h3>
+                    <p>Chama no WhatsApp, agende o seu horário e conheça a estrutura.</p>
+                    <a href="#planos" class="btn btn-primary">Quero começar</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="logo">IRON<span>FIT</span></span>
+            <span>© 2026 IronFit Academia · Projeto acadêmico — Programação Web II · IFSC Canoinhas</span>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

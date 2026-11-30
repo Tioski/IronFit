@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel | IronFit Admin</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+<div class="admin-layout">
+
+    <!-- =========================
+         MENU LATERAL
+         ========================= -->
+    <aside class="sidebar">
+        <span class="logo">IRON<span>FIT</span></span>
+        <small>Cadastros</small>
+        <a class="menu-item active" id="menu-modalidades" onclick="showPanel('modalidades')"><i class="ph ph-barbell"></i> Modalidades</a>
+        <a class="menu-item" id="menu-instrutores" onclick="showPanel('instrutores')"><i class="ph ph-users-three"></i> Instrutores</a>
+        <a class="menu-item" id="menu-aulas" onclick="showPanel('aulas')"><i class="ph ph-calendar-dots"></i> Grade de aulas</a>
+        <a class="menu-item" id="menu-planos" onclick="showPanel('planos')"><i class="ph ph-tag"></i> Planos</a>
+
+        <div class="sidebar-fim">
+            <a class="menu-item" href="../index.html" target="_blank"><i class="ph ph-globe"></i> Ver site</a>
+            <a class="menu-item" onclick="logout()"><i class="ph ph-sign-out"></i> Sair</a>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <div class="content-topo">
+            <div>
+                <h1 id="titulo-painel">Modalidades</h1>
+                <p>Gerencie o conteúdo exibido no site da academia.</p>
+            </div>
+            <span class="usuario"><i class="ph ph-user-circle"></i> <span id="nome-usuario">Administrador</span></span>
+        </div>
+
+        <!-- Cards de resumo: totais vindos da API -->
+        <section class="resumo">
+            <div class="resumo-card"><i class="ph ph-barbell"></i><div><strong id="total-modalidades">–</strong><span>Modalidades</span></div></div>
+            <div class="resumo-card"><i class="ph ph-users-three"></i><div><strong id="total-instrutores">–</strong><span>Instrutores</span></div></div>
+            <div class="resumo-card"><i class="ph ph-calendar-dots"></i><div><strong id="total-aulas">–</strong><span>Aulas na grade</span></div></div>
+            <div class="resumo-card"><i class="ph ph-tag"></i><div><strong id="total-planos">–</strong><span>Planos</span></div></div>
+        </section>
+
+        <!-- =========================
+             PAINEL: MODALIDADES
+             ========================= -->
+        <section class="panel active" id="panel-modalidades">
+            <div class="box">
+                <h2><span id="form-modalidades-titulo">Nova modalidade</span></h2>
+                <form id="form-modalidades" class="form-grid">
+                    <input type="hidden" id="mod-id">
+                    <div class="campo">
+                        <label for="mod-nome">Nome</label>
+                        <input type="text" id="mod-nome" placeholder="Ex: Pilates" required maxlength="60">
+                    </div>
+                    <div class="campo">
+                        <label for="mod-icone">Ícone (Phosphor)</label>
+                        <input type="text" id="mod-icone" placeholder="ph ph-barbell">
+                    </div>
+                    <div class="campo col-2">
+                        <label for="mod-descricao">Descrição</label>
+                        <input type="text" id="mod-descricao" placeholder="Texto exibido no card do site" required>
+                    </div>
+                    <div class="form-acoes">
+                        <button type="submit" class="btn btn-primary" id="mod-btn"><i class="ph ph-plus"></i> Adicionar</button>
+                        <button type="button" class="btn btn-light" id="mod-cancelar" onclick="cancelarModalidade()" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="box">
+                <h2>Modalidades cadastradas</h2>
+                <div class="tabela-wrap">
+                    <table class="tabela">
+                        <thead><tr><th>ID</th><th>Ícone</th><th>Nome</th><th>Descrição</th><th></th></tr></thead>
+                        <tbody id="tbody-modalidades"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             PAINEL: INSTRUTORES
+             ========================= -->
+        <section class="panel" id="panel-instrutores">
+            <div class="box">
+                <h2><span id="form-instrutores-titulo">Novo instrutor</span></h2>
+                <form id="form-instrutores" class="form-grid">
+                    <input type="hidden" id="ins-id">
+                    <div class="campo col-2">
+                        <label for="ins-nome">Nome</label>
+                        <input type="text" id="ins-nome" placeholder="Nome completo" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ins-cref">CREF</label>
+                        <input type="text" id="ins-cref" placeholder="000000-G/SC" required maxlength="20">
+                    </div>
+                    <div class="campo">
+                        <label for="ins-modalidade">Modalidade</label>
+                        <!-- Select dinâmico: opções vêm de GET /modalidades -->
+                        <select id="ins-modalidade" required></select>
+                    </div>
+                    <div class="campo col-4">
+                        <label for="ins-bio">Bio</label>
+                        <textarea id="ins-bio" placeholder="Pequena apresentação (opcional)"></textarea>
+                    </div>
+                    <div class="form-acoes">
+                        <button type="submit" class="btn btn-primary" id="ins-btn"><i class="ph ph-plus"></i> Adicionar</button>
+                        <button type="button" class="btn btn-light" id="ins-cancelar" onclick="cancelarInstrutor()" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="box">
+                <h2>Instrutores cadastrados</h2>
+                <div class="tabela-wrap">
+                    <table class="tabela">
+                        <thead><tr><th>ID</th><th>Nome</th><th>CREF</th><th>Modalidade</th><th></th></tr></thead>
+                        <tbody id="tbody-instrutores"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             PAINEL: AULAS
+             ========================= -->
+        <section class="panel" id="panel-aulas">
+            <div class="box">
+                <h2><span id="form-aulas-titulo">Nova aula</span></h2>
+                <form id="form-aulas" class="form-grid">
+                    <input type="hidden" id="aula-id">
+                    <div class="campo">
+                        <label for="aula-modalidade">Modalidade</label>
+                        <select id="aula-modalidade" required></select>
+                    </div>
+                    <div class="campo">
+                        <label for="aula-instrutor">Instrutor</label>
+                        <select id="aula-instrutor" required></select>
+                    </div>
+                    <div class="campo">
+                        <label for="aula-dia">Dia da semana</label>
+                        <select id="aula-dia" required>
+                            <option value="">Selecione...</option>
+                            <option>Segunda</option><option>Terça</option><option>Quarta</option>
+                            <option>Quinta</option><option>Sexta</option><option>Sábado</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="aula-vagas">Vagas</label>
+                        <input type="number" id="aula-vagas" min="1" placeholder="20" required>
+                    </div>
+                    <div class="campo">
+                        <label for="aula-inicio">Início</label>
+                        <input type="time" id="aula-inicio" required>
+                    </div>
+                    <div class="campo">
+                        <label for="aula-fim">Término</label>
+                        <input type="time" id="aula-fim" required>
+                    </div>
+                    <div class="form-acoes">
+                        <button type="submit" class="btn btn-primary" id="aula-btn"><i class="ph ph-plus"></i> Adicionar</button>
+                        <button type="button" class="btn btn-light" id="aula-cancelar" onclick="cancelarAula()" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="box">
+                <h2>Grade cadastrada</h2>
+                <div class="tabela-wrap">
+                    <table class="tabela">
+                        <thead><tr><th>ID</th><th>Dia</th><th>Horário</th><th>Modalidade</th><th>Instrutor</th><th>Vagas</th><th></th></tr></thead>
+                        <tbody id="tbody-aulas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             PAINEL: PLANOS
+             ========================= -->
+        <section class="panel" id="panel-planos">
+            <div class="box">
+                <h2><span id="form-planos-titulo">Novo plano</span></h2>
+                <form id="form-planos" class="form-grid">
+                    <input type="hidden" id="plano-id">
+                    <div class="campo">
+                        <label for="plano-nome">Nome</label>
+                        <input type="text" id="plano-nome" placeholder="Ex: Semestral" required maxlength="60">
+                    </div>
+                    <div class="campo">
+                        <label for="plano-preco">Preço mensal (R$)</label>
+                        <input type="number" id="plano-preco" min="0" step="0.01" placeholder="99.90" required>
+                    </div>
+                    <div class="campo">
+                        <label for="plano-duracao">Duração (meses)</label>
+                        <input type="number" id="plano-duracao" min="1" placeholder="6" required>
+                    </div>
+                    <div class="campo campo-check">
+                        <input type="checkbox" id="plano-destaque">
+                        <label for="plano-destaque">Destacar como "Mais popular"</label>
+                    </div>
+                    <div class="campo col-4">
+                        <label for="plano-descricao">Descrição / benefícios</label>
+                        <input type="text" id="plano-descricao" placeholder="O que está incluso" required>
+                    </div>
+                    <div class="form-acoes">
+                        <button type="submit" class="btn btn-primary" id="plano-btn"><i class="ph ph-plus"></i> Adicionar</button>
+                        <button type="button" class="btn btn-light" id="plano-cancelar" onclick="cancelarPlano()" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="box">
+                <h2>Planos cadastrados</h2>
+                <div class="tabela-wrap">
+                    <table class="tabela">
+                        <thead><tr><th>ID</th><th>Nome</th><th>Preço/mês</th><th>Duração</th><th>Destaque</th><th></th></tr></thead>
+                        <tbody id="tbody-planos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Notificação flutuante (sucesso/erro) -->
+<div class="toast" id="toast"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+
+</html>

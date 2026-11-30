@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | IronFit Admin</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="login-page">
+
+    <form class="login-box" id="login-form">
+        <span class="logo">IRON<span>FIT</span></span>
+        <p class="sub">Painel administrativo</p>
+
+        <!-- Mensagem de erro (fica oculta até acontecer um erro) -->
+        <div class="login-erro" id="error-msg"></div>
+
+        <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="admin@ironfit.com" required autocomplete="username">
+        </div>
+
+        <div class="campo">
+            <label for="password">Senha</label>
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-entrar">
+            <i class="ph ph-sign-in"></i> Entrar
+        </button>
+
+        <a href="../index.html" class="voltar"><i class="ph ph-arrow-left"></i> Voltar para o site</a>
+    </form>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>
